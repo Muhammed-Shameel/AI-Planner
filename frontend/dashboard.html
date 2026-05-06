@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard-fix.css">
+</head>
+
+<body onload="loadDashboard()">
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html" class="active">🏠 Dashboard</a>
+        <a href="calendar.html">📅 Calendar</a>
+        <a href="tasks.html">✅ Tasks</a>
+        <a href="availability.html">🕒 Availability</a>
+        <a href="plan.html">📚 Study Plan</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- GREETING -->
+        <div class="dashboard-greeting">
+            <div class="greeting-left">
+                <div class="greeting-text">
+                    <span id="greetingEmoji">👋</span>
+                    <span id="greetingMsg">Good morning</span>
+                </div>
+                <h1 class="dashboard-title">Your Dashboard</h1>
+                <p class="dashboard-subtitle" id="dashboardDate"></p>
+            </div>
+            <div class="productivity-pill">
+                <span class="pill-icon">🎯</span>
+                <span id="productivityText">Stay focused today</span>
+            </div>
+        </div>
+
+        <!-- ROW 1 — KPI STRIP -->
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-icon">📋</div>
+                <div class="kpi-body">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">✅</div>
+                <div class="kpi-body">
+                    <!-- app.js writes completedCount; we alias it here -->
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">⏳</div>
+                <div class="kpi-body">
+                    <!-- app.js writes pendingCount -->
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🔴</div>
+                <div class="kpi-body">
+                    <!-- app.js writes overdueCount -->
+                    <h3 id="overdueCount">0</h3>
+                    <p>Overdue</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🕒</div>
+                <div class="kpi-body">
+                    <h3 id="totalAvail">0</h3>
+                    <p>Avail. Slots</p>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">📚</div>
+                <div class="kpi-body">
+                    <h3 id="totalPlanned">0</h3>
+                    <p>Planned</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2 — 3 EQUAL CARDS -->
+        <div class="db-row">
+
+            <!-- CARD 1: QUICK ACTIONS -->
+            <div class="db-panel">
+                <div class="db-panel-header">
+                    <span class="db-panel-icon">⚡</span>
+                    <h2 class="db-panel-title">Quick Actions</h2>
+                </div>
+                <div class="qa-list">
+                    <a href="tasks.html" class="qa-item">
+                        <span class="qa-item-icon">✅</span>
+                        <span class="qa-item-label">Add Task</span>
+                        <span class="qa-item-arrow">›</span>
+                    </a>
+                    <a href="availability.html" class="qa-item">
+                        <span class="qa-item-icon">🕒</span>
+                        <span class="qa-item-label">Set Availability</span>
+                        <span class="qa-item-arrow">›</span>
+                    </a>
+                    <a href="calendar.html" class="qa-item">
+                        <span class="qa-item-icon">📅</span>
+                        <span class="qa-item-label">View Calendar</span>
+                        <span class="qa-item-arrow">›</span>
+                    </a>
+                    <a href="analytics.html" class="qa-item">
+                        <span class="qa-item-icon">📊</span>
+                        <span class="qa-item-label">Analytics</span>
+                        <span class="qa-item-arrow">›</span>
+                    </a>
+                    <button onclick="generatePlan()" class="qa-generate-btn">
+                        <span>🤖</span> Generate Study Plan
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2: TASK RANKING -->
+            <div class="db-panel">
+                <div class="db-panel-header">
+                    <span class="db-panel-icon">🏆</span>
+                    <h2 class="db-panel-title">Task Ranking</h2>
+                </div>
+                <p class="db-panel-sub">Sorted by priority score</p>
+                <div id="taskPriorityBoard" class="db-panel-body"></div>
+            </div>
+
+            <!-- CARD 3: UPCOMING DEADLINES -->
+            <div class="db-panel">
+                <div class="db-panel-header">
+                    <span class="db-panel-icon">🗓</span>
+                    <h2 class="db-panel-title">Deadlines</h2>
+                </div>
+                <p class="db-panel-sub">Click a highlighted date for details</p>
+                <div class="deadline-calendar-wrapper">
+                    <div id="deadlineCalendar"></div>
+                </div>
+            </div>
+
+        </div><!-- /.db-row -->
+    </div><!-- /.main -->
+</div><!-- /.layout -->
+
+<!-- DEADLINE POPUP -->
+<div id="deadlinePopup" class="popup hidden">
+    <div class="popup-content">
+        <div class="popup-icon">📌</div>
+        <h3 id="popupTaskTitle">Task Name</h3>
+        <p id="popupTaskDate" style="color: var(--cyan); font-weight: 600;"></p>
+        <p id="popupTaskPriority"></p>
+        <button onclick="closeDeadlinePopup()" style="width:100%; margin-top:16px;">Close</button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="app.js"></script>
+
+<script>
+/* ── Greeting (runs immediately, touches no app.js functions) ── */
+(function () {
+    const hour  = new Date().getHours();
+    const emoji = document.getElementById("greetingEmoji");
+    const msg   = document.getElementById("greetingMsg");
+    const prod  = document.getElementById("productivityText");
+    const dateEl= document.getElementById("dashboardDate");
+
+    if (hour < 12)      { emoji.textContent = "🌅"; msg.textContent = "Good morning"; }
+    else if (hour < 17) { emoji.textContent = "☀️"; msg.textContent = "Good afternoon"; }
+    else                { emoji.textContent = "🌙"; msg.textContent = "Good evening"; }
+
+    const tips = [
+        "Stay focused today",
+        "Small steps lead to big wins",
+        "You've got this — one task at a time",
+        "Consistency beats perfection",
+        "Plan the work, work the plan"
+    ];
+    prod.textContent = tips[Math.floor(Math.random() * tips.length)];
+
+    dateEl.textContent = new Date().toLocaleDateString("en-GB", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+})();
+</script>
+
+</body>
+</html>

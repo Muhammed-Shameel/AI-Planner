@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadTasks()">
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="calendar.html">📅 Calendar</a>
+        <a href="tasks.html" class="active">✅ Tasks</a>
+        <a href="availability.html">🕒 Availability</a>
+        <a href="plan.html"  >📚 Study Plan</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main fade-in">
+        <h1>Task Management</h1>
+
+        <div class="tasks-layout">
+
+            <!-- LEFT PANEL -->
+            <div class="card create-task-panel">
+                <h2>Create Task</h2>
+
+                <label>Title</label>
+                <input id="title" placeholder="Task name">
+
+                <label>Estimated Hours</label>
+                <input id="hours" type="number">
+
+                <label>Priority</label>
+                <input id="priority" type="number" min="1" max="10">
+
+                <label>Start Date</label>
+                <input id="start" type="date">
+
+                <label>Deadline</label>
+                <input id="deadline" type="date">
+
+                <button onclick="createTask()">Add Task</button>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="task-display-panel">
+
+                <div class="task-stats">
+                    <div class="mini-stat">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending</p>
+                    </div>
+
+                    <div class="mini-stat">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+
+                    <div class="mini-stat">
+                        <h3 id="overdueCount">0</h3>
+                        <p>Overdue</p>
+                    </div>
+                </div>
+
+                <div class="card task-toolbar">
+                    <input
+                        id="searchTask"
+                        placeholder="Search tasks..."
+                        onkeyup="filterTasks()"
+                    >
+
+                    <select id="sortTasks" onchange="loadTasks()">
+                        <option value="priority">Sort by Priority</option>
+                        <option value="deadline">Sort by Deadline</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Edit Task</h2>
+
+        <input type="hidden" id="editTaskId">
+
+        <label>Title</label>
+        <input id="editTitle">
+
+        <label>Estimated Hours</label>
+        <input id="editHours" type="number">
+
+        <label>Priority</label>
+        <input id="editPriority" type="number" min="1" max="10">
+
+        <label>Start Date</label>
+        <input id="editStart" type="date">
+
+        <label>Deadline</label>
+        <input id="editDeadline" type="date">
+
+        <button onclick="saveTaskEdit()">Save Changes</button>
+        <button onclick="closeEditModal()">Cancel</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

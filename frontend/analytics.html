@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadAnalytics()">
+
+<div class="layout">
+
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html" >🏠 Dashboard</a>
+        <a href="calendar.html">📅 Calendar</a>
+        <a href="tasks.html">✅ Tasks</a>
+        <a href="availability.html">🕒 Availability</a>
+        <a href="plan.html">📚 Study Plan</a>
+        <a href="analytics.html" class="active">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <div class="main fade-in">
+        <h1>Analytics Dashboard</h1>
+
+        <!-- KPI CARDS -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalTasksKPI">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="completedTasksKPI">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="completionRateKPI">0%</h3>
+                <p>Completion Rate</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Task Priorities</h3>
+                <canvas id="priorityChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Task Status</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Planned Study Hours</h3>
+                <canvas id="hoursChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Upcoming Deadlines</h3>
+                <div id="deadlineList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

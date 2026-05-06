@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-wrapper">
+
+    <div class="auth-left">
+        <h1>Planner AI </h1>
+        <p>
+            Intelligent study planner with scheduling,
+            analytics, availability tracking, and automated plans.
+        </p>
+    </div>
+
+    <div class="auth-card">
+
+        <!-- LOGIN -->
+        <div id="loginBox">
+            <h2>Welcome Back</h2>
+
+            <label>Username</label>
+            <input id="login_name" placeholder="Enter username">
+
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input id="login_password" type="password" placeholder="••••••••">
+                <span onclick="togglePassword('login_password', this)">👁️</span>
+            </div>
+            <button onclick="login()">Login</button>
+            <p class="switch" onclick="toggleAuth()">
+                Create account →
+            </p>
+        </div>  
+        <!-- REGISTER -->
+       <div id="registerBox" class="hidden">
+            <h2>Create Account</h2>
+
+            <label>Username</label>
+            <input id="reg_name" placeholder="Choose username">
+
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input id="reg_pass" type="password" placeholder="Choose password">
+                <span onclick="togglePassword('reg_pass', this)">👁️</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-wrapper">
+                <input id="reg_confirm" type="password" placeholder="Confirm password">
+                <span onclick="togglePassword('reg_confirm', this)">👁️</span>
+            </div>
+
+            <p class="password-hint">
+                8+ chars, uppercase, lowercase, number & symbol
+            </p>
+
+            <button onclick="register()">Register</button>
+
+            <p class="switch" onclick="toggleAuth()">
+                ← Back to login
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function toggleAuth(){
+    document.getElementById("loginBox").classList.toggle("hidden");
+    document.getElementById("registerBox").classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>

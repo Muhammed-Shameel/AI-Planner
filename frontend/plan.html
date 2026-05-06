@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Plan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="requireAuth(); loadStudyPlan();">
+
+<div class="layout">
+
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="calendar.html">📅 Calendar</a>
+        <a href="tasks.html">✅ Tasks</a>
+        <a href="availability.html">🕒 Availability</a>
+        <a href="plan.html"  class="active">📚 Study Plan</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <main class="main study-page">
+
+        <div class="study-header">
+            <div>
+                <h1>Study Plan</h1>
+                <p>Your AI-generated study schedule based on tasks and availability</p>
+            </div>
+
+            <button onclick="generatePlan()" class="generate-btn">
+                ⚡ Generate Plan
+            </button>
+        </div>
+
+        <div class="study-toolbar">
+            <select id="studyFilter">
+                <option value="all">All Subjects</option>
+            </select>
+        </div>
+
+        <div id="studyPlanContainer" class="study-plan-grid"></div>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

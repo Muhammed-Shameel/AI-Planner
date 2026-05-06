@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Availability</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireAuth(); loadAvailability();">
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html" >🏠 Dashboard</a>
+        <a href="calendar.html">📅 Calendar</a>
+        <a href="tasks.html">✅ Tasks</a>
+        <a href="availability.html" class="active">🕒 Availability</a>
+        <a href="plan.html">📚 Study Plan</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <h1>Availability Management</h1>
+
+        <div class="tasks-layout">
+
+            <!-- LEFT PANEL -->
+            <div class="card create-task-panel">
+                <h2 id="availabilityFormTitle">Add Availability</h2>
+
+                <label>Date</label>
+                <input id="avail_date" type="date">
+
+                <div id="timeSlotsContainer">
+                    <div class="time-slot-row">
+                        <div class="time-input-group">
+                            <label>Start Time</label>
+                            <input type="time" class="start_time">
+                        </div>
+
+                        <div class="time-input-group">
+                            <label>End Time</label>
+                            <input type="time" class="end_time">
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="addTimeSlot()"
+                >
+                    + Add Another Slot
+                </button>
+
+                <button onclick="saveAvailability()">
+                    Save Availability
+                </button>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="task-display-panel">
+
+                <div class="task-stats">
+                    <div class="mini-stat">
+                        <h3 id="totalSlots">0</h3>
+                        <p>Total Slots</p>
+                    </div>
+
+                    <div class="mini-stat">
+                        <h3 id="todaySlots">0</h3>
+                        <p>Today</p>
+                    </div>
+
+                    <div class="mini-stat">
+                        <h3 id="upcomingSlots">0</h3>
+                        <p>Upcoming</p>
+                    </div>
+                </div>
+
+                <div id="availabilityList" class="grid"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

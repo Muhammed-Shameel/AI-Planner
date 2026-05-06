@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FullCalendar -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css"
+        rel="stylesheet"
+    >
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+</head>
+
+<body onload="loadCalendarPage()">
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ Planner</h2>
+        <a href="dashboard.html" >🏠 Dashboard</a>
+        <a href="calendar.html" class="active">📅 Calendar</a>
+        <a href="tasks.html">✅ Tasks</a>
+        <a href="availability.html">🕒 Availability</a>
+        <a href="plan.html">📚 Study Plan</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="#" onclick="confirmLogout()" style="margin-top:auto; color: var(--danger);">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main calendar-page">
+
+        <div class="calendar-header">
+            <h1>Calendar</h1>
+
+            <div class="calendar-subtitle-card">
+                Track deadlines, availability & study sessions visually
+            </div>
+        </div>
+
+        <!-- LEGEND -->
+        <div class="calendar-legend">
+            <div><span class="dot purple"></span> Study Plans</div>
+            <div><span class="dot red"></span> Deadlines</div>
+            <div><span class="dot blue"></span> Availability</div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="calendar-wrapper">
+            <div id="calendar"></div>
+        </div>
+
+    </main>
+</div>
+
+<!-- EVENT MODAL -->
+<div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+        <h2 id="eventTitle">Event</h2>
+        <p id="eventDate"></p>
+        <div id="eventDetails"></div>
+
+        <button onclick="closeEventModal()">
+            Close
+        </button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
